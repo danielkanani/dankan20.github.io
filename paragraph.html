@@ -1,0 +1,49 @@
+<html>
+    <head></head>
+    <body>
+        
+        <div>
+            <input type="text" name="" id="inputElement">
+            <button id="buttonElement"> create paragraps</button>
+
+            <main id="containerElement">
+
+            </main>
+        </div>
+    </body>
+</html>
+
+<script>
+    let buttonElement =document.getElementById("buttonElement");
+    let inputElement = document.getElementById("inputElement");
+    let containerElement = document.getElementById("containerElement");
+
+    function showParagraphs() {
+        console.log("show all Paragraphs");
+        let count = Number(inputElement.value);
+        for (let i=0; i<count; i++){
+            let newParagraph = document.createElement("p");
+            newParagraph.innerHTML  = i;
+            newParagraph.style.padding = '15px';
+            newParagraph.style.fontSize = '30px';
+            
+            if(i%2==0) {
+                newParagraph.style.backgroundColor = "lightblue";
+
+            }else {
+                newParagraph.style.backgroundColor = "lightgreen";
+            }
+            containerElement.appendChild(newParagraph);
+            
+        }
+    }
+
+    function showParagraphsWithEnter(e){
+        if (e.key=="Enter"){
+            showParagraphs()
+        }
+    }
+    buttonElement.addEventListener("click", showParagraphs);
+    inputElement.addEventListener("keydown", showParagraphsWithEnter);
+
+</script>
